@@ -34,13 +34,16 @@ jobs:
     - name: copy basic texts for pages
       run: |
         ./shellscripts/fetch_docx_texts.sh
-    - name: Install LaTeX Environment, Ant, Python
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+        cache: 'pip'
+        cache-dependency-path: pyscripts/requirements.txt
+    - name: Install Java Environment
       run: |
-        sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-xetex texlive-humanities texlive-lang-german fonts-freefont-ttf texlive-fonts-recommended openjdk-11-jre-headless ant
-        ./shellscripts/script.sh
-        python -m pip config set global.break-system-packages true
+        sudo apt-get update && sudo apt-get install -y --no-install-recommends openjdk-11-jre-headless ant
         pip install -r ./pyscripts/requirements.txt
-        xelatex --version
     - name: imprint
       run: |
         ./shellscripts/dl_imprint.sh
@@ -57,8 +60,10 @@ jobs:
     - name: set up OAI-PMH endpoints
       run: |
         python oai-pmh/make_files.py
-    - name: Convert .tex to .pdf
-      run: ./shellscripts/build_pdf.sh
+    # Skipped for now: PDF generation needs a full TeX Live install (~mins per run).
+    # Re-enable together with the texlive-* packages in the install step above.
+    # - name: Convert .tex to .pdf
+    #   run: ./shellscripts/build_pdf.sh
     - name: Upload Pages Artifact
       uses: actions/upload-pages-artifact@v5
       with:
