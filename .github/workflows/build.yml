@@ -34,7 +34,7 @@ jobs:
     - name: copy basic texts for pages
       run: |
         ./shellscripts/fetch_docx_texts.sh
-    - name: Install Saxon, LaTeX Environment, Ant, Python
+    - name: Install LaTeX Environment, Ant, Python
       run: |
         sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-xetex texlive-humanities texlive-lang-german fonts-freefont-ttf texlive-fonts-recommended openjdk-11-jre-headless ant
         ./shellscripts/script.sh
