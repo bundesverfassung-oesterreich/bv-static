@@ -304,6 +304,15 @@ ul#left_edition_content_nav li.mb-1 ul li button {
     text-align: left;
 }
 
+/* "Register" holds placeholder entries. They sit on the teal dropdown, where the
+   former inline `color: grey` gave 1.21:1. A muted grey cannot reach 4.5:1 on
+   teal at all, so they keep the light menu colour at 90% (4.75:1) and are marked
+   as different by italics instead of by low contrast. */
+.dropdown-item.is-empty-register {
+    color: rgba(248, 249, 236, 0.9);
+    font-style: italic;
+}
+
 /* nav elements representing articles */
 ul#left_edition_content_nav li.mb-1 ul li a {
     font-size: .8rem;
@@ -1475,7 +1484,8 @@ span.historical_pagecounter {
 }
 
 span.historical_pagecounter.hpc_visible {
-    color: grey;
+    /* grey (#808080) on #f1f1f1 was 3.50:1 */
+    color: #595959;
     display: inline;
 }
 

@@ -82,6 +82,13 @@ ul .ais-Pagination-item--selected .ais-Pagination-link {
     border-color: #615a60 !important;
 }
 
+/* disabled arrows: the widget fades them to 0.6 opacity, which pushed the
+   already pale #a5abc4 down to ~1.6:1 - give them a readable grey instead */
+.ais-Pagination-item--disabled .ais-Pagination-link {
+    color: #6c757d;
+    opacity: 1;
+}
+
 ul .ais-Pagination-item .ais-Pagination-link:hover {
     background-color: #615a60 !important;
     border-color: #615a60 !important;
@@ -242,6 +249,11 @@ input.ais-SearchBox-input:focus {
         margin-bottom: 1rem;
         margin-top: 1rem;
     }
+}
+
+
+.ais-RefinementList-list {
+    padding-left: 0.25rem;
 }
 
 .ais-RefinementList-label span {

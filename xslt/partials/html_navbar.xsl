@@ -66,20 +66,22 @@
                                     </li>
                                 </ul>
                             </li>
+                            <!-- Register: no index data yet, so the menu entry is not rendered
                             <li class="nav-item dropdown disabled">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Register</a>
                                 <ul class="dropdown-menu">
                                     <li>
-                                        <a style="color: grey;" class="dropdown-item" href="./no_data.html" >Personen</a>
+                                        <a class="dropdown-item is-empty-register" href="./no_data.html">Personen</a>
                                     </li>
                                     <li>
-                                        <a style="color: grey;" class="dropdown-item" href="./no_data.html">Organsisationen</a>
+                                        <a class="dropdown-item is-empty-register" href="./no_data.html">Organisationen</a>
                                     </li>
                                     <li>
-                                        <a style="color: grey;" class="dropdown-item" href="./no_data.html">Werke</a>
+                                        <a class="dropdown-item is-empty-register" href="./no_data.html">Werke</a>
                                     </li>
                                 </ul>
                             </li>
+                            -->
                             
                             <li class="nav-item">
                                 <a title="Volltextsuche" class="nav-link" href="search.html">Volltextsuche</a>
