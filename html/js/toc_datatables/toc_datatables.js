@@ -122,12 +122,12 @@ function addFacetFilters(table, data, headers) {
         });
         const update = () => {
             const values = new Set(inputs.filter((input) => input.checked).map((input) => input.value));
-            summary.textContent = `${headers[index]} filtern${values.size ? ` (${values.size} ausgewählt)` : ''}`;
+            summary.textContent = `${headers[index]}: Werte auswählen${values.size ? ` (${values.size} ausgewählt)` : ''}`;
             table.column(index).search.fixed('toc-facet', values.size ? (value, row) => values.has((row[col.field] || '').trim()) : '');
             table.draw();
         };
         fieldset.addEventListener('change', update);
-        summary.textContent = `${headers[index]} filtern`;
+        summary.textContent = `${headers[index]}: Werte auswählen`;
         details.append(summary, fieldset);
         filters.appendChild(details);
     });
@@ -157,7 +157,7 @@ function initTocDataTable(data) {
             responsivePriority: col.priority,
             columnControl: [
                 { target: 0, content: ['orderStatus'] },
-                { target: 1, content: [{ extend: 'search', placeholder: label }] }
+                { target: 1, content: col.searchlist ? [] : [{ extend: 'search', placeholder: label }] }
             ]
         };
 
