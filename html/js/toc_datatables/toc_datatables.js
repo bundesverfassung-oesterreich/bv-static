@@ -96,6 +96,45 @@ function searchListOptions(data, field) {
         .map(([value, count]) => ({ label: `${value} (${count})`, value }));
 }
 
+function addFacetFilters(table, data, headers) {
+    const filters = document.createElement('div');
+    filters.className = 'toc-facets';
+
+    TOC_COLUMNS.forEach((col, index) => {
+        if (!col.searchlist) {
+            return;
+        }
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        const fieldset = document.createElement('fieldset');
+        const legend = document.createElement('legend');
+        legend.textContent = headers[index];
+        fieldset.appendChild(legend);
+
+        const inputs = searchListOptions(data, col.field).map((option) => {
+            const label = document.createElement('label');
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.value = option.value;
+            label.append(input, document.createTextNode(` ${option.label}`));
+            fieldset.appendChild(label);
+            return input;
+        });
+        const update = () => {
+            const values = new Set(inputs.filter((input) => input.checked).map((input) => input.value));
+            summary.textContent = `${headers[index]} filtern${values.size ? ` (${values.size} ausgewählt)` : ''}`;
+            table.column(index).search.fixed('toc-facet', values.size ? (value, row) => values.has((row[col.field] || '').trim()) : '');
+            table.draw();
+        };
+        fieldset.addEventListener('change', update);
+        summary.textContent = `${headers[index]} filtern`;
+        details.append(summary, fieldset);
+        filters.appendChild(details);
+    });
+
+    table.table().container().before(filters);
+}
+
 function loadTocDataTable(dataSet) {
     fetch('./js/toc.json')
         .then((res) => res.json())
@@ -112,24 +151,12 @@ function initTocDataTable(data) {
 
     const columns = TOC_COLUMNS.map((col, index) => {
         const label = headers[index];
-        const sortContent = ['orderStatus'];
-
-        if (col.searchlist) {
-            sortContent.push({
-                extend: 'dropdown',
-                icon: 'search',
-                iconActive: 'searchActive',
-                className: 'searchlist',
-                text: `Werte auswählen: ${label}`,
-                content: [{ extend: 'searchList', options: searchListOptions(data, col.field) }]
-            });
-        }
 
         const column = {
             data: col.field,
             responsivePriority: col.priority,
             columnControl: [
-                { target: 0, content: sortContent },
+                { target: 0, content: ['orderStatus'] },
                 { target: 1, content: [{ extend: 'search', placeholder: label }] }
             ]
         };
@@ -178,6 +205,10 @@ function initTocDataTable(data) {
         layout: {
             bottomStart: null,
             bottomEnd: null
+        },
+        initComplete: function () {
+            addFacetFilters(this.api(), data, headers);
+            labelColumnFilters();
         }
     });
 

@@ -4,12 +4,27 @@
   width: 100%;
 }
 
-/* show full searchList entries instead of truncating them */
-div.dtcc-dropdown button.dtcc-button span.dtcc-button-text {
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-  height: auto;
+.toc-facets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.toc-facets summary {
+  cursor: pointer;
+}
+
+.toc-facets fieldset {
+  padding: 0.5rem;
+}
+
+.toc-facets legend {
+  font-size: 1rem;
+}
+
+.toc-facets label {
+  display: block;
 }
 
 #tocTable .toc-toggle {
