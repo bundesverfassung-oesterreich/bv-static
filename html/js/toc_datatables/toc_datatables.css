@@ -12,6 +12,11 @@ div.dtcc-dropdown button.dtcc-button span.dtcc-button-text {
   height: auto;
 }
 
+/* keep focus rings on the first and last dropdown entries visible */
+div.dtcc-dropdown {
+  overflow: visible;
+}
+
 #tocTable .toc-toggle {
   min-width: 2rem;
 }
