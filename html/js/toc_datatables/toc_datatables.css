@@ -12,6 +12,11 @@ div.dtcc-dropdown button.dtcc-button span.dtcc-button-text {
   height: auto;
 }
 
+/* keep focus rings visible inside the scrollable facet list */
+div.dtcc-dropdown div.dtcc-list div.dtcc-list-buttons {
+  padding-block: 4px;
+}
+
 #tocTable .toc-toggle {
   min-width: 2rem;
 }
